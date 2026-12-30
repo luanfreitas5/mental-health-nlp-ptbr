@@ -9,7 +9,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "sunday"   # antes do re-scan de segunda (ci.yml)
     open-pull-requests-limit: 5
+    # Um único PR com todas as atualizações (inclui dependências transitivas do uv.lock)
+    groups:
+      python-deps:
+        patterns: ["*"]
     commit-message:
       prefix: "build"   # alinhado a Conventional Commits
 
@@ -18,5 +23,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "sunday"
+    groups:
+      actions:
+        patterns: ["*"]
     commit-message:
       prefix: "ci"

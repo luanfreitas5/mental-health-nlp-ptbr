@@ -55,9 +55,16 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
           python-version: "3.12"
+      - name: requirements.txt atualizado (make export)
+        run: |
+          uv export --no-hashes -o requirements.txt
+          git diff --exit-code requirements.txt
+        env:
+          UV_FROZEN: "true"
       - run: uv sync --dev
       - run: uv run bandit -r src -c pyproject.toml
-      - run: uv run pip-audit --ignore-vuln PYSEC-2026-2447 --ignore-vuln PYSEC-2026-3552
+      # Ignores: só em [tool.pip-audit-ignore] no pyproject.toml
+      - run: uv run python scripts/audit_dependencies.py
 
   quality:
     name: Dead code, complexity & docstrings

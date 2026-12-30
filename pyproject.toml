@@ -322,6 +322,11 @@ reportMissingImports = "warning"
 # =============================================================================
 # BANDIT — análise de segurança (roda no CI)
 # =============================================================================
+# Única lista de CVEs ignoradas (lida por scripts/audit_dependencies.py)
+[tool.pip-audit-ignore]
+"PYSEC-2026-2447" = { reason = "diskcache via dvc; sem versão corrigida; só cache local", review_by = 2027-03-01 }
+"PYSEC-2026-3552" = { reason = "cryptography; teto <50 do mlflow; projeto não decripta PKCS#7", review_by = 2027-03-01 }
+
 [tool.bandit]
 exclude_dirs = ["tests", "notebooks", ".venv"]
 # B101 (uso de `assert`): os asserts do projeto são exclusivamente estreitamento
