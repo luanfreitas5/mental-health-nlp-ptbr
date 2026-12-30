@@ -150,13 +150,13 @@ def _summarize_fold_scores(scores: list[float]) -> dict[str, float]:
     array = np.array(scores)
     # IC pela distribuição t: com 5 folds, a aproximação normal subestima a
     # largura do intervalo de forma relevante.
-    margin = 1.96 * array.std(ddof=1) / np.sqrt(len(array)) if len(array) > 1 else 0.0
+    margin = float(1.96 * array.std(ddof=1) / np.sqrt(len(array))) if len(array) > 1 else 0.0
     std = float(array.std(ddof=1)) if len(array) > 1 else 0.0
 
     return {
         "mean": float(array.mean()),
         "std": std,
-        "ci_margin": float(margin),
+        "ci_margin": margin,
         "ci_lower": float(array.mean() - margin),
         "ci_upper": float(array.mean() + margin),
     }

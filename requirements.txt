@@ -2,23 +2,35 @@
 #    uv export --no-hashes -o requirements.txt
 aiohappyeyeballs==2.7.1
     # via aiohttp
-aiohttp==3.14.3
+aiohttp==3.14.5
     # via mlflow
 aiosignal==1.4.0
     # via aiohttp
-alembic==1.19.1
+alembic==1.20.1
     # via mlflow
-annotated-doc==0.0.5
+annotated-doc==0.0.6 ; python_full_version < '3.11'
     # via fastapi
-annotated-types==0.8.0
+annotated-doc==0.0.7 ; python_full_version >= '3.11'
+    # via fastapi
+annotated-types==0.8.0 ; python_full_version < '3.11'
     # via pydantic
-anyio==4.14.2
-    # via starlette
+annotated-types==0.9.0 ; python_full_version >= '3.11'
+    # via pydantic
+anyio==4.16.0 ; python_full_version < '3.11'
+    # via
+    #   fastapi
+    #   mlflow-skinny
+    #   starlette
+anyio==4.17.0 ; python_full_version >= '3.11'
+    # via
+    #   fastapi
+    #   mlflow-skinny
+    #   starlette
 appnope==1.0.0 ; sys_platform == 'darwin'
     # via ipykernel
-argcomplete==3.7.2
+argcomplete==3.9.3
     # via commitizen
-ast-serialize==0.8.0
+ast-serialize==0.13.1
     # via mypy
 asttokens==3.0.2
     # via stack-data
@@ -30,14 +42,18 @@ attrs==26.1.0
     #   interrogate
     #   jsonschema
     #   referencing
-autopep8==2.3.2
+autopep8==2.3.2 ; python_full_version < '3.11'
     # via nbqa
-babel==2.18.0
+autopep8==2.4.0 ; python_full_version >= '3.11'
+    # via nbqa
+babel==2.19.0
     # via mkdocs-material
-backrefs==8.0
+backrefs==8.1 ; python_full_version < '3.11'
+    # via mkdocs-material
+backrefs==8.3.3 ; python_full_version >= '3.11'
     # via mkdocs-material
 bandit==1.9.4
-basedpyright==1.39.10
+basedpyright==1.40.3
 beautifulsoup4==4.15.0
     # via
     #   markdownify
@@ -46,26 +62,33 @@ blinker==1.9.0
     # via flask
 boolean-py==5.0
     # via license-expression
-cachecontrol==0.14.4
+cachecontrol==0.15.0
     # via pip-audit
-cachetools==7.1.7
+cachetools==7.3.6 ; python_full_version < '3.11'
     # via
     #   mlflow-skinny
     #   mlflow-tracing
-certifi==2026.7.22
-    # via requests
+cachetools==8.0.5 ; python_full_version >= '3.11'
+    # via
+    #   mlflow-skinny
+    #   mlflow-tracing
+certifi==2026.11.20
+    # via
+    #   databricks-sdk
+    #   markitdown
+    #   requests
 cffi==2.1.1 ; implementation_name == 'pypy' or platform_python_implementation != 'PyPy'
     # via
     #   cryptography
     #   pyzmq
 cfgv==3.5.0
     # via pre-commit
-charset-normalizer==3.5.1
+charset-normalizer==3.5.3
     # via
     #   commitizen
     #   markitdown
     #   requests
-click==8.4.2
+click==8.5.1
     # via
     #   flask
     #   interrogate
@@ -73,15 +96,15 @@ click==8.4.2
     #   mkdocs
     #   mlflow-skinny
     #   uvicorn
-cloudpickle==3.1.2
+cloudpickle==3.1.3
     # via
+    #   joblib
     #   mlflow-skinny
     #   scalene
     #   shap
 colorama==0.4.6
     # via
     #   bandit
-    #   click
     #   commitizen
     #   interrogate
     #   ipython
@@ -90,61 +113,79 @@ colorama==0.4.6
     #   pytest
     #   radon
     #   tqdm
-coloredlogs==15.0.1 ; python_full_version < '3.11' or sys_platform == 'win32'
+coloredlogs==15.0.2 ; python_full_version < '3.11'
     # via onnxruntime
 comm==0.2.3
     # via
     #   ipykernel
     #   ipywidgets
-commitizen==4.18.0
+commitizen==4.21.0 ; python_full_version < '3.11'
+commitizen==4.21.3 ; python_full_version >= '3.11'
 contourpy==1.3.2 ; python_full_version < '3.11'
     # via matplotlib
-contourpy==1.3.3 ; python_full_version >= '3.11'
+contourpy==1.3.3 ; python_full_version == '3.11.*'
     # via matplotlib
-coverage==7.15.4
+contourpy==1.4.0 ; python_full_version >= '3.12'
+    # via matplotlib
+coverage==7.16.2 ; python_full_version < '3.11'
     # via pytest-cov
-cryptography==49.0.0
+coverage==7.18.1 ; python_full_version >= '3.11'
+    # via pytest-cov
+cryptography==50.0.2 ; python_full_version < '3.11'
+    # via
+    #   google-auth
+    #   mlflow
+cryptography==51.0.1 ; python_full_version >= '3.11'
     # via
     #   google-auth
     #   mlflow
 cycler==0.12.1
     # via matplotlib
-cyclonedx-python-lib==11.12.0
+cyclonedx-python-lib==11.14.0
     # via pip-audit
-databricks-sdk==0.133.0
+databricks-sdk==0.180.0
     # via
     #   mlflow-skinny
     #   mlflow-tracing
-debugpy==1.8.21
+debugpy==1.8.23
     # via ipykernel
 decli==0.6.3
     # via commitizen
-decorator==5.3.1 ; python_full_version < '3.11'
+decorator==5.3.2 ; python_full_version < '3.11'
     # via ipython
 defusedxml==0.7.1
     # via
     #   markitdown
     #   py-serializable
-deprecated==1.3.1
+deprecated==1.3.1 ; python_full_version < '3.12'
+    # via commitizen
+deprecated==3.0.1 ; python_full_version >= '3.12'
     # via commitizen
 detect-secrets==1.5.0
-distlib==0.4.3
+distlib==0.4.5
     # via virtualenv
 docker==7.2.0
     # via mlflow
-exceptiongroup==1.3.1 ; python_full_version < '3.11'
+exceptiongroup==1.3.2 ; python_full_version < '3.11'
     # via
     #   anyio
     #   hypothesis
     #   ipython
     #   pytest
-executing==2.2.1
+executing==2.3.0
     # via stack-data
-fastapi==0.141.1
+fastapi==0.162.5 ; python_full_version < '3.11'
     # via mlflow-skinny
-fastjsonschema==2.22.2
+fastapi==0.170.6 ; python_full_version >= '3.11'
+    # via mlflow-skinny
+fastjsonschema==2.22.3
     # via nbformat
-filelock==3.32.3
+filelock==4.1.0 ; python_full_version < '3.11'
+    # via
+    #   cachecontrol
+    #   python-discovery
+    #   virtualenv
+filelock==4.7.0 ; python_full_version >= '3.11'
     # via
     #   cachecontrol
     #   python-discovery
@@ -153,11 +194,13 @@ flask==3.1.3
     # via
     #   flask-cors
     #   mlflow
-flask-cors==6.0.5
+flask-cors==6.1.0
     # via mlflow
-flatbuffers==25.12.19
+flatbuffers==26.12.11
     # via onnxruntime
-fonttools==4.63.0
+fonttools==4.65.0 ; python_full_version < '3.11'
+    # via matplotlib
+fonttools==4.69.1 ; python_full_version >= '3.11'
     # via matplotlib
 frozenlist==1.8.0
     # via
@@ -167,60 +210,66 @@ ghp-import==2.1.0
     # via mkdocs
 gitdb==4.0.12
     # via gitpython
-gitpython==3.1.59
+gitpython==3.2.1
     # via mlflow-skinny
-google-auth==2.56.3
+google-auth==2.63.7
     # via databricks-sdk
-graphene==3.4.3
+graphene==3.4
     # via mlflow
-graphql-core==3.2.11
+graphql-core==3.2.15
     # via
     #   graphene
     #   graphql-relay
 graphql-relay==3.2.0
     # via graphene
-greenlet==3.5.5 ; platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64'
+greenlet==3.5.6 ; python_full_version < '3.11' and (platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64')
     # via sqlalchemy
-griffelib==2.2.0
+griffelib==2.3.0 ; python_full_version < '3.11'
     # via mkdocstrings-python
-gunicorn==26.1.0 ; sys_platform != 'win32'
+griffelib==2.5.0 ; python_full_version >= '3.11'
+    # via mkdocstrings-python
+gunicorn==26.2.0 ; python_full_version < '3.11' and sys_platform != 'win32'
+    # via mlflow
+gunicorn==27.0.1 ; python_full_version >= '3.11' and sys_platform != 'win32'
     # via mlflow
 h11==0.16.0
     # via uvicorn
-huey==3.3.4
+huey==3.6.0
     # via mlflow
-humanfriendly==10.0 ; python_full_version < '3.11' or sys_platform == 'win32'
+humanfriendly==10.1 ; python_full_version < '3.11'
     # via coloredlogs
-hypothesis==6.165.10
-identify==2.6.19
+hypothesis==6.168.5 ; python_full_version < '3.11'
+hypothesis==6.179.0 ; python_full_version >= '3.11'
+identify==2.6.20
     # via pre-commit
-idna==3.19
+idna==3.22
     # via
     #   anyio
     #   requests
     #   yarl
-importlib-metadata==9.0.0
+importlib-metadata==9.0.1 ; python_full_version < '3.11'
     # via mlflow-skinny
-iniconfig==2.3.0
+iniconfig==2.3.1
     # via pytest
 interrogate==1.7.0
-ipykernel==7.3.0
+ipykernel==7.3.0 ; python_full_version < '3.11'
+ipykernel==7.4.0 ; python_full_version >= '3.11'
 ipython==8.39.0 ; python_full_version < '3.11'
     # via
     #   ipykernel
     #   ipywidgets
     #   nbqa
-ipython==9.16.1 ; python_full_version >= '3.11'
+ipython==9.19.1 ; python_full_version >= '3.11'
     # via
     #   ipykernel
     #   ipywidgets
     #   nbqa
-ipython-pygments-lexers==1.1.1 ; python_full_version >= '3.11'
+ipython-pygments-lexers==1.2.0 ; python_full_version >= '3.11'
     # via ipython
 ipywidgets==8.1.9
 itsdangerous==2.2.0
     # via flask
-jedi==0.20.0
+jedi==0.20.2
     # via ipython
 jinja2==3.1.6
     # via
@@ -230,7 +279,7 @@ jinja2==3.1.6
     #   mkdocs-material
     #   mkdocstrings
     #   scalene
-joblib==1.5.3
+joblib==1.6.0
     # via
     #   mental-health-nlp-ptbr
     #   scikit-learn
@@ -238,7 +287,7 @@ jsonschema==4.26.0
     # via nbformat
 jsonschema-specifications==2025.9.1
     # via jsonschema
-jupyter-client==8.9.1
+jupyter-client==8.10.0
     # via ipykernel
 jupyter-core==5.9.1
     # via
@@ -247,38 +296,45 @@ jupyter-core==5.9.1
     #   nbformat
 jupyterlab-widgets==3.0.17
     # via ipywidgets
-kiwisolver==1.5.0
+kiwisolver==1.5.1
     # via matplotlib
-librt==0.15.0 ; platform_python_implementation != 'PyPy'
+librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 license-expression==30.4.4
     # via cyclonedx-python-lib
-llvmlite==0.49.0
+llvmlite==0.46.0 ; python_full_version < '3.12'
     # via
     #   numba
     #   shap
-lxml==6.1.2
+lxml==6.2.1
     # via python-pptx
-magika==0.6.3
+magika==1.0.3
     # via markitdown
-mako==1.4.1
+mako==1.4.3
     # via alembic
 mando==0.7.1
     # via radon
-markdown==3.10.3
+markdown==3.10.3 ; python_full_version < '3.11'
     # via
     #   mkdocs
     #   mkdocs-autorefs
     #   mkdocs-material
     #   mkdocstrings
     #   pymdown-extensions
-markdown-it-py==4.2.0
+markdown==3.11.5 ; python_full_version >= '3.11'
+    # via
+    #   mkdocs
+    #   mkdocs-autorefs
+    #   mkdocs-material
+    #   mkdocstrings
+    #   pymdown-extensions
+markdown-it-py==4.4.0
     # via rich
-markdownify==1.2.3
+markdownify==1.2.4
     # via markitdown
-markitdown==0.1.7
+markitdown==0.1.10
     # via mental-health-nlp-ptbr
-markupsafe==3.0.3
+markupsafe==3.0.4
     # via
     #   flask
     #   jinja2
@@ -292,7 +348,7 @@ matplotlib==3.10.9 ; python_full_version < '3.11'
     #   mental-health-nlp-ptbr
     #   mlflow
     #   seaborn
-matplotlib==3.11.1 ; python_full_version >= '3.11'
+matplotlib==3.11.2 ; python_full_version >= '3.11'
     # via
     #   mental-health-nlp-ptbr
     #   mlflow
@@ -312,57 +368,77 @@ mkdocs==1.6.1
     #   mkdocs-autorefs
     #   mkdocs-material
     #   mkdocstrings
-mkdocs-autorefs==1.4.4
+mkdocs-autorefs==1.4.4 ; python_full_version < '3.11'
+    # via
+    #   mkdocstrings
+    #   mkdocstrings-python
+mkdocs-autorefs==1.4.5 ; python_full_version >= '3.11'
     # via
     #   mkdocstrings
     #   mkdocstrings-python
 mkdocs-get-deps==0.2.2
     # via mkdocs
-mkdocs-material==9.7.7
+mkdocs-material==9.7.7 ; python_full_version < '3.11'
+mkdocs-material==9.8.3 ; python_full_version >= '3.11'
 mkdocs-material-extensions==1.3.1
     # via mkdocs-material
-mkdocstrings==1.0.6
+mkdocstrings==1.0.6 ; python_full_version < '3.11'
     # via mkdocstrings-python
-mkdocstrings-python==2.0.7
+mkdocstrings==1.0.8 ; python_full_version >= '3.11'
+    # via mkdocstrings-python
+mkdocstrings-python==2.0.9 ; python_full_version < '3.11'
     # via mkdocstrings
-mlflow==3.15.1
+mkdocstrings-python==2.0.12 ; python_full_version >= '3.11'
+    # via mkdocstrings
+mlflow==3.18.2 ; python_full_version < '3.11'
     # via mental-health-nlp-ptbr
-mlflow-skinny==3.15.1
+mlflow==3.19.0 ; python_full_version >= '3.11'
+    # via mental-health-nlp-ptbr
+mlflow-skinny==3.18.2 ; python_full_version < '3.11'
     # via mlflow
-mlflow-tracing==3.15.1
+mlflow-skinny==3.19.0 ; python_full_version >= '3.11'
     # via mlflow
-mpmath==1.3.0 ; python_full_version < '3.11' or sys_platform == 'win32'
+mlflow-tracing==3.18.2 ; python_full_version < '3.11'
+    # via mlflow
+mlflow-tracing==3.19.0 ; python_full_version >= '3.11'
+    # via mlflow
+mpmath==1.3.0 ; python_full_version < '3.11'
     # via sympy
-msgpack==1.2.1
+msgpack==1.2.4
     # via cachecontrol
-multidict==6.7.1
+multidict==7.1.0 ; python_full_version < '3.11'
     # via
     #   aiohttp
     #   yarl
-mypy==2.3.1
-    # via refurb
-mypy-extensions==1.1.0
+multidict==7.3.0 ; python_full_version >= '3.11'
     # via
+    #   aiohttp
+    #   yarl
+mypy==2.5.0
+    # via refurb
+mypy-extensions==1.2.0
+    # via
+    #   librt
     #   mypy
     #   typing-inspect
-narwhals==2.25.0 ; python_full_version >= '3.11'
+narwhals==2.31.0 ; python_full_version >= '3.11'
     # via scikit-learn
 nbformat==5.11.1
     # via nbstripout
-nbqa==1.9.1
-nbstripout==0.9.1
-nest-asyncio2==1.7.2
+nbqa==1.9.1 ; python_full_version < '3.11'
+nbqa==1.10.0 ; python_full_version >= '3.11'
+nbstripout==0.9.2
+nest-asyncio2==1.7.4
     # via ipykernel
-nodeenv==1.10.0
+nodeenv==1.12.0
     # via pre-commit
 nodejs-wheel-binaries==24.19.0
     # via basedpyright
-numba==0.67.0
+numba==0.64.0 ; python_full_version < '3.12'
     # via shap
 numpy==2.2.6 ; python_full_version < '3.11'
     # via
     #   contourpy
-    #   magika
     #   matplotlib
     #   mental-health-nlp-ptbr
     #   mlflow
@@ -379,7 +455,6 @@ numpy==2.2.6 ; python_full_version < '3.11'
 numpy==2.4.6 ; python_full_version == '3.11.*'
     # via
     #   contourpy
-    #   magika
     #   matplotlib
     #   mental-health-nlp-ptbr
     #   mlflow
@@ -393,14 +468,12 @@ numpy==2.4.6 ; python_full_version == '3.11.*'
     #   shap
     #   skops
     #   xgboost
-numpy==2.5.2 ; python_full_version >= '3.12'
+numpy==2.6.0 ; python_full_version >= '3.12'
     # via
     #   contourpy
-    #   magika
     #   matplotlib
     #   mental-health-nlp-ptbr
     #   mlflow
-    #   numba
     #   onnxruntime
     #   pandas
     #   scalene
@@ -410,35 +483,36 @@ numpy==2.5.2 ; python_full_version >= '3.12'
     #   shap
     #   skops
     #   xgboost
-nvidia-ml-py==13.610.43 ; sys_platform != 'darwin'
+nvidia-ml-py==13.620.70 ; sys_platform != 'darwin'
     # via scalene
 nvidia-nccl-cu12==2.21.5 ; python_full_version < '3.12' and sys_platform == 'linux'
     # via xgboost
-nvidia-nccl-cu13==2.31.2 ; python_full_version >= '3.12' and sys_platform == 'linux'
+nvidia-nccl-cu13==2.32.7 ; python_full_version >= '3.12' and sys_platform == 'linux'
     # via xgboost
-onnxruntime==1.20.1 ; python_full_version < '3.11' or sys_platform == 'win32'
+onnxruntime==1.23.2 ; python_full_version < '3.11'
     # via magika
-onnxruntime==1.29.0 ; python_full_version >= '3.11' and sys_platform != 'win32'
+onnxruntime==1.32.0 ; python_full_version >= '3.11'
     # via magika
-opentelemetry-api==1.44.0
+opentelemetry-api==1.46.2
     # via
+    #   fastapi
     #   mlflow-skinny
     #   mlflow-tracing
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-proto==1.44.0
+opentelemetry-proto==1.46.2
     # via
     #   mlflow-skinny
     #   mlflow-tracing
-opentelemetry-sdk==1.44.0
+opentelemetry-sdk==1.46.2
     # via
     #   mlflow-skinny
     #   mlflow-tracing
-opentelemetry-semantic-conventions==0.65b0
+opentelemetry-semantic-conventions==0.67b2
     # via opentelemetry-sdk
 packageurl-python==0.17.6
     # via cyclonedx-python-lib
-packaging==26.3
+packaging==26.4
     # via
     #   commitizen
     #   ipykernel
@@ -453,17 +527,24 @@ packaging==26.3
     #   pytest
     #   shap
     #   skops
+    #   virtualenv
 paginate==0.5.7
     # via mkdocs-material
-pandas==2.3.3
+pandas==2.3.3 ; python_full_version < '3.11'
     # via
     #   mental-health-nlp-ptbr
     #   mlflow
     #   seaborn
     #   shap
-pandera==0.32.1
+pandas==3.1.2 ; python_full_version >= '3.11'
+    # via
+    #   mental-health-nlp-ptbr
+    #   mlflow
+    #   seaborn
+    #   shap
+pandera==0.37.1
     # via mental-health-nlp-ptbr
-parso==0.8.7
+parso==0.8.8
     # via jedi
 pathspec==1.1.1
     # via
@@ -471,46 +552,65 @@ pathspec==1.1.1
     #   mypy
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via ipython
-pillow==12.3.0
+pillow==12.3.0 ; python_full_version < '3.11'
     # via
     #   matplotlib
     #   python-pptx
-pip==26.2.1
+pillow==13.0.0 ; python_full_version >= '3.11'
+    # via
+    #   matplotlib
+    #   python-pptx
+pip==26.3.1
     # via pip-api
-pip-api==0.0.34
+pip-api==0.0.35
     # via pip-audit
 pip-audit==2.10.1
 pip-requirements-parser==32.0.1
     # via pip-audit
-platformdirs==4.11.3
+platformdirs==4.12.4 ; python_full_version < '3.11'
     # via
     #   jupyter-core
     #   mkdocs-get-deps
     #   pip-audit
     #   virtualenv
-pluggy==1.6.0
+platformdirs==4.16.0 ; python_full_version >= '3.11'
+    # via
+    #   jupyter-core
+    #   mkdocs-get-deps
+    #   pip-audit
+    #   virtualenv
+pluggy==1.7.0
     # via
     #   pytest
     #   pytest-cov
-polars==1.43.2
+polars==2.0.0 ; python_full_version < '3.11'
     # via
     #   mental-health-nlp-ptbr
     #   pandera
-polars-runtime-32==1.43.2
+polars==2.2.0 ; python_full_version >= '3.11'
+    # via
+    #   mental-health-nlp-ptbr
+    #   pandera
+polars-runtime-32==2.0.0 ; python_full_version < '3.11'
     # via polars
-pre-commit==4.6.2
-prettytable==3.18.0
+polars-runtime-32==2.2.0 ; python_full_version >= '3.11'
+    # via polars
+pre-commit==4.6.2 ; python_full_version < '3.11'
+pre-commit==4.7.0 ; python_full_version >= '3.11'
+prettytable==3.18.0 ; python_full_version < '3.11'
+    # via skops
+prettytable==3.19.0 ; python_full_version >= '3.11'
     # via skops
 prompt-toolkit==3.0.53
     # via
     #   commitizen
     #   ipython
     #   questionary
-propcache==0.5.2
+propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
-protobuf==6.33.6
+protobuf==7.37.1
     # via
     #   databricks-sdk
     #   mlflow-skinny
@@ -524,25 +624,31 @@ psutil==7.2.2
     #   scalene
 ptyprocess==0.7.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via pexpect
-pure-eval==0.2.3
+pure-eval==0.2.4
     # via stack-data
 py==1.11.0
     # via interrogate
-py-serializable==2.1.0
+py-serializable==2.2.0
     # via cyclonedx-python-lib
-pyarrow==25.0.1
+pyarrow==25.0.1 ; python_full_version < '3.11'
     # via
     #   mental-health-nlp-ptbr
     #   mlflow
-pyasn1==0.6.4
+pyarrow==26.0.1 ; python_full_version >= '3.11'
+    # via
+    #   mental-health-nlp-ptbr
+    #   mlflow
+pyasn1==0.6.5
     # via pyasn1-modules
 pyasn1-modules==0.4.2
     # via google-auth
-pycodestyle==2.14.0
+pycodestyle==2.15.0
     # via autopep8
-pycparser==3.0 ; implementation_name == 'pypy' or (implementation_name != 'PyPy' and implementation_name != 'pypy' and platform_python_implementation != 'PyPy')
+pycparser==3.11 ; python_full_version < '3.11' and (implementation_name == 'pypy' or (implementation_name != 'PyPy' and implementation_name != 'pypy' and platform_python_implementation != 'PyPy'))
     # via cffi
-pydantic==2.13.4
+pycparser==3.12 ; python_full_version >= '3.11' and (implementation_name == 'pypy' or (implementation_name != 'PyPy' and implementation_name != 'pypy' and platform_python_implementation != 'PyPy'))
+    # via cffi
+pydantic==2.14.4
     # via
     #   fastapi
     #   mental-health-nlp-ptbr
@@ -551,54 +657,68 @@ pydantic==2.13.4
     #   pandera
     #   pydantic-settings
     #   scalene
-pydantic-core==2.46.4
+pydantic-core==2.50.5
     # via pydantic
-pydantic-settings==2.15.0
+pydantic-settings==2.15.0 ; python_full_version < '3.11'
     # via mental-health-nlp-ptbr
-pygments==2.21.0
+pydantic-settings==2.16.4 ; python_full_version >= '3.11'
+    # via mental-health-nlp-ptbr
+pygments==2.21.1
     # via
     #   ipython
     #   ipython-pygments-lexers
     #   mkdocs-material
     #   pytest
     #   rich
-pymdown-extensions==11.0.2
+pymdown-extensions==12.3 ; python_full_version < '3.11.5'
     # via
     #   mkdocs-material
     #   mkdocstrings
-pyparsing==3.3.2
+pymdown-extensions==14.1 ; python_full_version >= '3.11.5'
+    # via
+    #   mkdocs-material
+    #   mkdocstrings
+pyparsing==3.3.4
     # via
     #   matplotlib
     #   pip-requirements-parser
-pyreadline3==3.5.6 ; sys_platform == 'win32'
+pyreadline3==3.8.1 ; python_full_version < '3.11' and sys_platform == 'win32'
     # via humanfriendly
-pytest==9.1.1
+pytest==9.2.0
     # via pytest-cov
 pytest-cov==7.1.0
-python-dateutil==2.9.0.post0
+python-dateutil==3.0.0 ; python_full_version < '3.11'
     # via
     #   ghp-import
-    #   graphene
     #   jupyter-client
     #   matplotlib
     #   pandas
-python-discovery==1.5.2
-    # via virtualenv
-python-dotenv==1.2.3
+python-dateutil==4.0.0 ; python_full_version >= '3.11'
     # via
-    #   magika
+    #   ghp-import
+    #   jupyter-client
+    #   matplotlib
+    #   pandas
+python-discovery==1.9.16
+    # via virtualenv
+python-dotenv==1.2.5
+    # via
     #   mental-health-nlp-ptbr
     #   mlflow-skinny
     #   pydantic-settings
+python-multipart==0.0.32 ; python_full_version < '3.11'
+    # via mlflow-skinny
+python-multipart==0.0.37 ; python_full_version >= '3.11'
+    # via mlflow-skinny
 python-pptx==1.0.2
     # via
     #   markitdown
     #   mental-health-nlp-ptbr
-pytz==2026.3.post1
+pytz==2026.6 ; python_full_version < '3.11'
     # via pandas
 pywin32==312 ; sys_platform == 'win32'
     # via docker
-pyyaml==6.0.3
+pyyaml==6.0.5
     # via
     #   bandit
     #   commitizen
@@ -614,7 +734,7 @@ pyyaml==6.0.3
     #   xenon
 pyyaml-env-tag==1.1
     # via mkdocs
-pyzmq==27.2.0
+pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
@@ -648,19 +768,29 @@ rpds-py==0.30.0 ; python_full_version < '3.11'
     # via
     #   jsonschema
     #   referencing
-rpds-py==2026.6.3 ; python_full_version >= '3.11'
+rpds-py==2026.9.1 ; python_full_version == '3.11.*'
     # via
     #   jsonschema
     #   referencing
-ruff==0.16.4
-scalene==2.3.0
+rpds-py==2026.12.2 ; python_full_version >= '3.12'
+    # via
+    #   jsonschema
+    #   referencing
+ruff==0.17.8
+scalene==2.4.0
 scikit-learn==1.7.2 ; python_full_version < '3.11'
     # via
     #   mental-health-nlp-ptbr
     #   mlflow
     #   shap
     #   skops
-scikit-learn==1.9.0 ; python_full_version >= '3.11'
+scikit-learn==1.9.1 ; python_full_version == '3.11.*'
+    # via
+    #   mental-health-nlp-ptbr
+    #   mlflow
+    #   shap
+    #   skops
+scikit-learn==1.10.0 ; python_full_version >= '3.12'
     # via
     #   mental-health-nlp-ptbr
     #   mlflow
@@ -694,16 +824,17 @@ seaborn==0.13.2
     # via mental-health-nlp-ptbr
 shap==0.49.1 ; python_full_version < '3.11'
     # via mental-health-nlp-ptbr
-shap==0.50.0 ; python_full_version == '3.11.*' or (python_full_version >= '3.12' and platform_machine == 'x86_64' and sys_platform == 'darwin')
+shap==0.50.0 ; python_full_version == '3.11.*' and platform_machine == 'x86_64' and sys_platform == 'darwin'
     # via mental-health-nlp-ptbr
-shap==0.52.0 ; python_full_version >= '3.12' and (platform_machine != 'x86_64' or sys_platform != 'darwin')
+shap==0.51.0 ; python_full_version == '3.11.*' and (platform_machine != 'x86_64' or sys_platform != 'darwin')
+    # via mental-health-nlp-ptbr
+shap==0.54.1 ; python_full_version >= '3.12'
     # via mental-health-nlp-ptbr
 six==1.17.0
     # via
     #   mando
-    #   markdownify
     #   python-dateutil
-skops==0.14.0
+skops==0.16.0
     # via mlflow
 slicer==0.0.8
     # via shap
@@ -713,35 +844,47 @@ sortedcontainers==2.4.0
     # via
     #   cyclonedx-python-lib
     #   hypothesis
-soupsieve==2.9.2
+soupsieve==2.10 ; python_full_version < '3.11.5'
     # via beautifulsoup4
-sqlalchemy==2.0.52
+soupsieve==4.1.6 ; python_full_version >= '3.11.5'
+    # via beautifulsoup4
+sqlalchemy==2.0.59 ; python_full_version < '3.11'
     # via
     #   alembic
     #   mlflow
-sqlparse==0.6.0
+sqlalchemy==2.1.10 ; python_full_version >= '3.11'
+    # via
+    #   alembic
+    #   mlflow
+sqlparse==0.6.1
     # via mlflow-skinny
 stack-data==0.6.3
     # via ipython
-starlette==1.6.0
+starlette==1.7.0 ; python_full_version < '3.11'
+    # via
+    #   fastapi
+    #   mlflow-skinny
+starlette==1.11.2 ; python_full_version >= '3.11'
     # via
     #   fastapi
     #   mlflow-skinny
 stevedore==5.8.0 ; python_full_version < '3.11'
     # via bandit
-stevedore==5.9.1 ; python_full_version >= '3.11'
+stevedore==5.10.0 ; python_full_version >= '3.11'
     # via bandit
-sympy==1.13.1 ; python_full_version < '3.11' or sys_platform == 'win32'
+sympy==1.13.1 ; python_full_version < '3.11'
     # via onnxruntime
 tabulate==0.10.0
     # via interrogate
-termcolor==3.3.0
+termcolor==3.3.0 ; python_full_version < '3.11'
     # via commitizen
-threadpoolctl==3.6.0
+termcolor==3.4.0 ; python_full_version >= '3.11'
+    # via commitizen
+threadpoolctl==3.8.0
     # via scikit-learn
 tokenize-rt==6.2.0
     # via nbqa
-tomli==2.4.1
+tomli==2.5.0
     # via
     #   alembic
     #   autopep8
@@ -756,13 +899,17 @@ tomli==2.4.1
     #   vulture
 tomli-w==1.2.0
     # via pip-audit
-tomlkit==0.15.1
+tomlkit==0.15.3
     # via commitizen
-tornado==6.5.8
+tornado==6.5.10 ; python_full_version < '3.11'
     # via
     #   ipykernel
     #   jupyter-client
-tqdm==4.70.0
+tornado==6.6.2 ; python_full_version >= '3.11'
+    # via
+    #   ipykernel
+    #   jupyter-client
+tqdm==4.70.2
     # via shap
 traitlets==5.16.1
     # via
@@ -773,7 +920,7 @@ traitlets==5.16.1
     #   jupyter-core
     #   matplotlib-inline
     #   nbformat
-typeguard==4.6.0
+typeguard==4.8.0
     # via pandera
 typing-extensions==4.16.0
     # via
@@ -801,6 +948,7 @@ typing-extensions==4.16.0
     #   pandera
     #   pydantic
     #   pydantic-core
+    #   pydantic-settings
     #   python-pptx
     #   referencing
     #   shap
@@ -813,47 +961,53 @@ typing-extensions==4.16.0
     #   virtualenv
 typing-inspect==0.9.0
     # via pandera
-typing-inspection==0.4.4
+typing-inspection==0.4.5
     # via
     #   fastapi
     #   pydantic
     #   pydantic-settings
-tzdata==2026.3
-    # via pandas
-urllib3==2.7.0
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+urllib3==2.8.1
     # via
     #   databricks-sdk
     #   docker
     #   requests
-uvicorn==0.52.4
+uvicorn==0.54.0 ; python_full_version < '3.11'
     # via mlflow-skinny
-virtualenv==21.7.4
+uvicorn==0.58.0 ; python_full_version >= '3.11'
+    # via mlflow-skinny
+virtualenv==21.19.0
     # via pre-commit
 vulture==2.16
 waitress==3.0.2 ; sys_platform == 'win32'
     # via mlflow
-watchdog==6.0.0
+watchdog==6.0.0 ; python_full_version < '3.11'
     # via mkdocs
-wcwidth==0.8.2
+watchdog==7.1.1 ; python_full_version >= '3.11'
+    # via mkdocs
+wcwidth==0.9.6
     # via
     #   prettytable
     #   prompt-toolkit
-werkzeug==3.1.8
+werkzeug==3.1.9
     # via
     #   flask
     #   flask-cors
 widgetsnbextension==4.0.16
     # via ipywidgets
-wrapt==2.3.0
+wrapt==2.5.2
     # via deprecated
 xenon==0.9.3
 xgboost==3.2.0 ; python_full_version < '3.12'
     # via mental-health-nlp-ptbr
-xgboost==3.4.1 ; python_full_version >= '3.12'
+xgboost==3.5.0 ; python_full_version >= '3.12'
     # via mental-health-nlp-ptbr
-xlsxwriter==3.2.9
+xlsxwriter==3.3.7
     # via python-pptx
-yarl==1.24.5
+yarl==1.25.1
     # via aiohttp
-zipp==4.1.0
+zipp==4.1.2 ; python_full_version < '3.11'
     # via importlib-metadata
