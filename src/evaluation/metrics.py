@@ -110,9 +110,9 @@ def compute_metrics(
     binarized[np.arange(len(y_true)), y_true] = 1
 
     try:
-        metrics[ROC_AUC_OVR] = float(
+        metrics[ROC_AUC_OVR] = np.asarray(
             roc_auc_score(binarized, y_proba, average="macro", multi_class="ovr")
-        )
+        ).item()
     except ValueError as error:
         logger.warning("ROC-AUC não pôde ser calculado: %s", error)
 
@@ -171,7 +171,7 @@ def compute_per_class_metrics(
             y_true,
             y_pred,
             labels=labels,
-            average=None,
+            average=None,  # pyright: ignore[reportArgumentType]
             zero_division=0,  # pyright: ignore[reportArgumentType]
         ),
     )

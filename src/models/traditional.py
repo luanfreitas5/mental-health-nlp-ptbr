@@ -89,7 +89,7 @@ def build_estimator(estimator: str, params: dict[str, Any], n_classes: int) -> B
         }
         if n_classes > 2 or multiclass_objective:
             xgboost_params["num_class"] = n_classes
-        return XGBClassifier(**xgboost_params)
+        return cast(BaseEstimator, XGBClassifier(**xgboost_params))
 
     if estimator == "lightgbm":
         try:

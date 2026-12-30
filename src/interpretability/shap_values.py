@@ -167,12 +167,11 @@ def summarize_shap(shap_result: dict[str, Any], max_display: int = 25) -> pl.Dat
     else:
         stacked = np.abs(values).mean(axis=0)
 
-    names = shap_result["feature_names"][: len(stacked)]
+    flat = np.asarray(stacked).ravel()
+    names = shap_result["feature_names"][: len(flat)]
 
     return (
-        pl.DataFrame(
-            {"atributo": names, "shap_medio_absoluto": np.asarray(stacked).ravel().tolist()}
-        )
+        pl.DataFrame({"atributo": names, "shap_medio_absoluto": flat.tolist()})
         .with_columns(
             pl.col("atributo")
             .map_elements(resolve_feature_group, return_dtype=pl.Utf8)
