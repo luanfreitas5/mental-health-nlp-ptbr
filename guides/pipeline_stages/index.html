@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2624,8 +2624,7 @@ features do classificador:</p>
   apenas <code>isolation</code>, <code>negative_emotion</code>, <code>insomnia</code>), pois são exatamente
   os léxicos usados como limiar para atribuir o rótulo;</li>
 <li>em <code>src/features/builder.py</code>, a constante
-  <code>LABEL_LEAKING_COLUMNS = ("emo_negativo_ratio",
-  "emo_negative_positive_ratio")</code> e a função <code>_drop_label_leaking_columns</code>
+  <code>LABEL_LEAKING_COLUMNS = ("emo_negativo_ratio", "emo_negative_positive_ratio")</code> e a função <code>_drop_label_leaking_columns</code>
   (chamada em <code>build_user_features_raw</code> logo após a junção de todos os
   grupos) removem essas duas colunas — derivadas do mesmo <code>negative_ratio</code>
   usado como limiar da classe <code>depressao</code>, então vazariam a regra mesmo sem
@@ -2675,8 +2674,7 @@ partição).</p>
 <ol>
 <li>
 <p><code>SplittingStage.run</code> lê <code>user_id</code>/<code>user_label</code> e chama
-   <code>build_split_table(features, config.general.split,
-   config.general.cross_validation, random_seed)</code>, que encadeia
+   <code>build_split_table(features, config.general.split, config.general.cross_validation, random_seed)</code>, que encadeia
    <code>create_splits</code> + <code>assign_folds</code>.</p>
 </li>
 <li>
@@ -2833,8 +2831,7 @@ selecionado sobre o split <code>train</code>, persistindo os artefatos.</p>
   exploratórios <code>roberta</code>, <code>deberta</code>.</li>
 <li><code>llm</code>: <code>ollama_primary</code> (<code>llama3.2</code>, <code>mode: few_shot</code>) + exploratórios.</li>
 <li><code>hybrid</code>: <code>hybrid_xgboost</code> (escopo <code>comparison</code>),
-  <code>feature_groups: [semantic, emotional, temporal, behavioral,
-  psychological, linguistic]</code>.</li>
+  <code>feature_groups: [semantic, emotional, temporal, behavioral, psychological, linguistic]</code>.</li>
 <li><code>class_imbalance.strategy: class_weight</code> (SMOTE deliberadamente não usado
   sobre embeddings).</li>
 </ul>
@@ -2931,8 +2928,7 @@ generalização.</p>
   <code>multiple_comparison_correction: holm</code>, <code>effect_size: cliffs_delta</code>.</li>
 <li><code>slices</code>: <code>volume_tweets</code>, <code>janela_observacao</code>, <code>atividade_noturna</code>;
   <code>min_samples_per_slice=20</code>; <code>max_acceptable_gap=0.15</code>.</li>
-<li><code>ablation</code>: <code>base_model: hybrid_xgboost</code>, grupos <code>[linguistic, emotional,
-  semantic, temporal, behavioral, psychological]</code>, <code>mode: leave_one_out</code>,
+<li><code>ablation</code>: <code>base_model: hybrid_xgboost</code>, grupos <code>[linguistic, emotional, semantic, temporal, behavioral, psychological]</code>, <code>mode: leave_one_out</code>,
   <code>include_only_one=true</code>, <code>n_repeats=5</code>.</li>
 <li><code>interpretability.shap</code>: <code>explainer: tree</code>, <code>max_display=25</code>,
   <code>sample_size=500</code>; <code>permutation_importance</code>: <code>n_repeats=10</code>,
@@ -3127,10 +3123,10 @@ atividade circadiana). Caminhos de saída vêm de <code>ReportPaths</code>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
